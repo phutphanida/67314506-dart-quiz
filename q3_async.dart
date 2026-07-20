@@ -1,16 +1,16 @@
-
-Future<Map<String, dynamic>> frechOrder(int orderID) async { //ค่าชนิดใดก็ได้เลยใช้ dynamic
+Future<Map<String, dynamic>> frechOrder(int orderID) async { 
  await Future.delayed(Duration(seconds: 2));
  if (orderID <= 0){
   throw Exception("รหัสคำสั่งซื้อไม่ถูกต้อง");
  } else {
-  return {'id': 7 , 'menu' : 'ลาเต้' , 'total' : 65.0};
+  return {'id': orderID , 'menu' : 'ลาเต้' , 'total' : 65.0};
  }
 }
 void main() async{
   print("เริ่มโหลดข้อมูล...");
-  try{ //กรณีที่ไม่เกิดข้อผิดพลาด
-    Map<String,dynamic> result = await frechOrder(7); //ข้างหน้าขึ้นอยู่กับค่าที่กำหนดมาตั้งแต่ต้นจึงใช้ int ไม่ได้
+  print("ได้ข้อมูลออเดอร์: ");
+  try{ 
+    Map<String,dynamic> result = await frechOrder(7); 
     print("$result");
 
   } catch (e){
